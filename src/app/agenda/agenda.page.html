@@ -1,0 +1,119 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar style="--background: #000;">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/servicos" text="" color="light"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="centralized-wrapper">
+
+    <div class="logo-header ion-text-center">
+      <img src="assets/logo.png" alt="Barbearia Vicente Logo" class="app-logo">
+      <h2 class="welcome-message">BARBEARIA VICENTE</h2>
+    </div>
+
+    <div class="page-title ion-padding-horizontal">
+      <h1 class="main-title">Agenda</h1>
+    </div>
+
+    <div style="text-align: center; color: #fff; margin: 10px 0 20px;">
+      <p style="font-size: 1.1rem;">Barbeiro Selecionado: 
+        <strong style="color: #ffd700;">{{ barbeiroSelecionado }}</strong>
+      </p>
+    </div>
+
+    <div class="summary-container ion-padding-horizontal">
+      <h2 style="color: #fff; margin-bottom: 10px;">Itens Selecionados:</h2>
+      <ion-list style="border-radius: 10px; overflow: hidden;">
+        <ion-item *ngFor="let item of servicosEscolhidos" lines="full" style="--background: #1a1a1a; --color: #fff;">
+          <ion-label>
+            <h3 style="color: #fff;">{{ item.name }}</h3>
+          </ion-label>
+          <ion-note slot="end" style="color: #3880ff; font-weight: bold;">
+            {{ item.price | currency:'BRL' }}
+          </ion-note>
+        </ion-item>
+        
+        <ion-item lines="none" style="--background: #1a1a1a;">
+          <ion-label>
+            <h2 style="color: #fff; font-weight: bold;">TOTAL</h2>
+          </ion-label>
+          <ion-note slot="end" style="color: #ffffff; font-size: 1.2rem; font-weight: 800;">
+            {{ total | currency:'BRL' }}
+          </ion-note>
+        </ion-item>
+      </ion-list>
+    </div>
+
+    <div class="calendar-container ion-padding-horizontal">
+      <p class="time-label">Escolha a Data:</p>
+      <ion-datetime 
+        presentation="date" 
+        [value]="selectedDate" 
+        (ionChange)="onDateChange($event)"
+        locale="pt-BR"
+        class="custom-calendar">
+      </ion-datetime>
+    </div>
+
+    <div class="time-slot-container ion-padding-horizontal">
+      <p class="time-label">Horário:</p>
+      <ion-item class="time-picker-item" lines="none">
+          <ion-select 
+              [(ngModel)]="selectedTime" 
+              placeholder="08:00"
+              interface="popover" 
+              class="time-select-dropdown">
+              <ion-select-option *ngFor="let time of availableTimes" [value]="time">{{ time }}</ion-select-option>
+          </ion-select>
+      </ion-item>
+    </div>
+
+    <div class="ion-padding-horizontal" style="width: 100%; display: flex; justify-content: center; margin-bottom: 50px;">
+      <ion-button 
+        expand="block" 
+        class="agendar-button"
+        (click)="bookAppointment()"
+        [disabled]="availableTimes[0] === 'Fechado' || availableTimes.length === 0">
+        AGENDAR
+      </ion-button>
+    </div>
+
+  </div> 
+</ion-content>
+
+<ion-footer class="ion-no-border">
+  <ion-toolbar class="footer-toolbar">
+    <div class="footer-icons">
+      <a routerLink="/servicos" class="nav-item" routerLinkActive="active">
+        <div class="icon-circle">
+          <img src="assets/icon/icone-servicos.png" alt="Serviços">
+        </div>
+        <span>Serviços</span>
+      </a>
+      
+      <a routerLink="/planos" class="nav-item" routerLinkActive="active">
+        <div class="icon-circle">
+          <img src="assets/icon/icone-planos.png" alt="Planos">
+        </div>
+        <span>Planos por Ass.</span>
+      </a>
+
+      <a routerLink="/localizacao" class="nav-item" routerLinkActive="active">
+        <div class="icon-circle">
+          <img src="assets/icon/icone-localizacao.png" alt="Localização">
+        </div>
+        <span>Localização</span>
+      </a>
+
+      <a routerLink="/agenda" class="nav-item" routerLinkActive="active">
+        <div class="icon-circle">
+          <img src="assets/icon/icone-agenda.png" alt="Agenda">
+        </div>
+        <span>Agenda</span>
+      </a>
+    </div>
+  </ion-toolbar>
+</ion-footer>

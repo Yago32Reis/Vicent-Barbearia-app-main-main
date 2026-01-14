@@ -1,0 +1,118 @@
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+@import "variables.scss";
+
+/* Dark Mode Setup */
+@import '@ionic/angular/css/palettes/dark.system.css';
+
+/* --- Estilos Globais de Layout --- */
+.content {
+  background-color: var(--primary-bg);
+  background-size: cover;
+  height: 100vh;
+}
+
+/* Forçar visibilidade do botão de voltar em todas as páginas */
+ion-back-button {
+  --color: #ffffff !important; 
+  --icon-color: #ffffff !important;
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+ion-back-button::part(icon) {
+  color: #ffffff !important;
+}
+
+/* --- CORREÇÃO DOS ÍCONES DO FOOTER (JUNÇÃO) --- */
+
+.footer-icons {
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 0;
+  background: #000000 !important; // Fundo da barra sempre preto
+  border-top: 1px solid #1a1a1a;
+  width: 100%;
+}
+
+.icon-circle {
+  background: #ffffff !important; // Branco sólido e forte
+  border-radius: 50%;
+  width: 42px;  // Tamanho ajustado para destaque
+  height: 42px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  /* Sombra projetada para dar profundidade e destacar o branco */
+  box-shadow: 0 4px 10px rgba(255, 255, 255, 0.1), 0 4px 8px rgba(0, 0, 0, 0.5); 
+  
+  transition: all 0.3s ease;
+  opacity: 1 !important; // Garante que não esteja apagado
+
+  img {
+    width: 50px; // Tamanho nítido da imagem
+    height: auto;
+    filter: drop-shadow(0px 1px 1px rgba(0,0,0,0.1)); // Leve definição no ícone
+  }
+}
+
+.nav-item {
+  /* ... outros estilos ... */
+  opacity: 1 !important; // Força todos os itens a ficarem visíveis e fortes
+}
+
+.nav-item {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0.6; // Opacidade menor para itens inativos
+  transition: 0.3s;
+
+  span {
+    color: #ffffff;
+    font-size: 0.7rem;
+    margin-top: 2px;
+  }
+
+  /* Estado Ativo: Quando o link corresponde à página atual */
+  &.active {
+    opacity: 1;
+    
+    .icon-circle {
+      background: #007bff !important; // Círculo azul no item ativo
+      transform: translateY(-3px);    // Pequeno destaque para cima
+      
+      ion-icon {
+        color: #ffffff !important;    // Ícone branco no fundo azul
+      }
+    }
+    
+    span {
+      color: #007bff;
+      font-weight: bold;
+    }
+  }
+}
+
+/* Suporte para ícones em formato PNG se necessário */
+.footer-img {
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+}

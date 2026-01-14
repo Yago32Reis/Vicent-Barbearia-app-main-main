@@ -1,0 +1,180 @@
+/* --- Variáveis e Configurações Globais --- */
+:root {
+  --ion-color-primary: #007bff;
+  --ion-color-dark: #000;
+  --ion-color-light: #fff;
+}
+
+ion-content {
+  --background: #000; 
+  --padding-bottom: 80px; 
+}
+
+/* --- Estrutura de Centralização (O Wrapper) --- */
+.centralized-wrapper {
+  max-width: 500px;     // Impede que o conteúdo "espalhe" em telas grandes
+  margin: 0 auto;       // Centraliza o bloco na tela
+  display: flex;
+  flex-direction: column;
+  align-items: center;  // Alinha tudo ao centro horizontalmente
+  width: 100%;
+  padding-bottom: 40px;
+}
+
+/* --- Cabeçalho e Títulos --- */
+.logo-header {
+  padding-top: 20px;
+  padding-bottom: 10px;
+  text-align: center;
+  width: 100%;
+
+  .app-logo {
+    max-width: 150px; 
+    height: auto;
+    margin-bottom: 10px;
+  }
+
+  .welcome-message {
+    color: #c9c9c9;
+    font-size: 1rem;
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+}
+
+.main-title {
+  color: #fff;
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+/* --- Itens Selecionados (Resumo) --- */
+.summary-container {
+  width: 92%;
+  margin-bottom: 25px;
+
+  h2 {
+    color: #fff;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    text-align: left;
+    padding-left: 5px;
+  }
+
+  ion-list {
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 0;
+    --ion-background-color: #1a1a1a; // Fundo escuro para destacar do preto
+  }
+}
+
+/* --- Calendário (Customizado) --- */
+.calendar-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 25px;
+
+  .time-label {
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 15px;
+    text-align: center;
+  }
+}
+
+.custom-calendar {
+  --background: var(--ion-color-light);
+  --color: var(--ion-color-dark);
+  --border-radius: 12px;
+  width: 92% !important;
+  max-width: 350px;
+  padding: 10px;
+}
+
+/* Estilização interna do ion-datetime */
+ion-datetime::part(calendar-day) { color: var(--ion-color-dark); }
+ion-datetime::part(calendar-day-header) { color: #555; }
+ion-datetime::part(calendar-day-active) {
+  background: var(--ion-color-primary);
+  color: var(--ion-color-light);
+  font-weight: 600;
+}
+
+/* --- Seletor de Horário --- */
+.time-slot-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 35px;
+
+  .time-picker-item {
+    --background: var(--ion-color-light);
+    --border-radius: 8px;
+    min-width: 140px;
+    --padding-start: 10px;
+  }
+
+  .time-select-dropdown {
+    color: var(--ion-color-dark);
+    font-weight: bold;
+    font-size: 1.1rem;
+    width: 100%;
+  }
+}
+
+/* --- Botão Agendar --- */
+.agendar-button {
+  --background: var(--ion-color-light);
+  --color: var(--ion-color-dark);
+  --border-radius: 30px;
+  height: 55px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  width: 90%;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+/* --- Barra de Navegação (Footer) --- */
+.footer-icons {
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 0;
+  background: #000; 
+  border-top: 1px solid #1a1a1a;
+
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #fff;
+    font-size: 0.7rem;
+    opacity: 0.6;
+    
+    &.active {
+      opacity: 1;
+      color: var(--ion-color-primary);
+      .icon-circle { background: var(--ion-color-primary); .menu-icon { color: #fff; } }
+    }
+  }
+
+  .icon-circle {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: var(--ion-color-light); 
+    display: flex; justify-content: center; align-items: center;
+    margin-bottom: 4px;
+  }
+
+  .menu-icon { width: 24px; height: 24px; color: var(--ion-color-dark); }
+}
